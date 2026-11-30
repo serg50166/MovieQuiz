@@ -101,10 +101,15 @@
                                     </stackView>
                                 </subviews>
                             </stackView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Xht-2E-wXk">
+                                <rect key="frame" x="210" y="468" width="20" height="20"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" name="YP Black"/>
                         <constraints>
+                            <constraint firstItem="Xht-2E-wXk" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="1hu-2L-yta"/>
+                            <constraint firstItem="Xht-2E-wXk" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="AM2-tD-eWV"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="kDe-Hx-lCe" secondAttribute="trailing" constant="20" id="B6i-bO-V99"/>
                             <constraint firstItem="kDe-Hx-lCe" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="PkM-Mm-GRb"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="kDe-Hx-lCe" secondAttribute="bottom" id="f5W-z6-MEn"/>
@@ -112,6 +117,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="activityIndicator" destination="Xht-2E-wXk" id="Fca-CQ-0Qq"/>
                         <outlet property="counterLabel" destination="aV5-09-tOV" id="NtK-xa-NoU"/>
                         <outlet property="imageView" destination="B5B-E2-OzO" id="pJg-wb-pqH"/>
                         <outlet property="noButton" destination="pRD-Ao-sHL" id="BvT-uX-WdH"/>
