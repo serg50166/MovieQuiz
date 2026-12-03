@@ -7,13 +7,13 @@
 
 import Foundation
 
-protocol MoviesLoading {
-    func loadMovies(handler: @escaping (Result<MostPopularMovies, Error>) -> Void)
-}
-
-struct MoviesLoader: MoviesLoading {
+struct MoviesLoader: MoviesLoaderProtocol {
     // MARK: - NetworkClient
-    private let networkClient = NetworkClient()
+    private let networkClient: NetworkClientProtocol
+    
+    init(networkClient: NetworkClientProtocol = NetworkClient()) {
+        self.networkClient = networkClient
+    }
     
     // MARK: - URL
     private var mostPopularMoviesUrl: URL {
@@ -29,6 +29,13 @@ struct MoviesLoader: MoviesLoading {
             case .success(let data):
                 do {
                     let mostPopularMovies = try JSONDecoder().decode(MostPopularMovies.self, from: data)
+                    
+                    // Проверяем, не вернул ли API текст ошибки в теле ответа
+                    if let errorMessage = mostPopularMovies.errorMessage, !errorMessage.isEmpty {
+                        handler(.failure(NetworkError.apiError(errorMessage)))
+                        return
+                    }
+                    
                     handler(.success(mostPopularMovies))
                 } catch {
                     handler(.failure(error))

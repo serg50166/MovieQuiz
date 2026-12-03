@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D09623830BF9FDD00718D33 /* NetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D09623730BF9FDD00718D33 /* NetworkError.swift */; };
+		7D09623A30BFA00600718D33 /* NetworkClientProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D09623930BFA00600718D33 /* NetworkClientProtocol.swift */; };
+		7D09623C30BFA04100718D33 /* MoviesLoaderProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D09623B30BFA04100718D33 /* MoviesLoaderProtocol.swift */; };
+		7D09623E30BFA41B00718D33 /* MostPopularMovie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D09623D30BFA41B00718D33 /* MostPopularMovie.swift */; };
 		7D7916F7308ABEBD001588CD /* YS Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D7916F5308ABEBD001588CD /* YS Display-Medium.ttf */; };
 		7D7916F9308ABF9E001588CD /* YS Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7D7916F4308ABEBD001588CD /* YS Display-Bold.ttf */; };
 		7DAD3A8730A53D800006FC96 /* QuestionFactoryDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DAD3A8630A53D800006FC96 /* QuestionFactoryDelegate.swift */; };
@@ -34,6 +38,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		7D09623730BF9FDD00718D33 /* NetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkError.swift; sourceTree = "<group>"; };
+		7D09623930BFA00600718D33 /* NetworkClientProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClientProtocol.swift; sourceTree = "<group>"; };
+		7D09623B30BFA04100718D33 /* MoviesLoaderProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesLoaderProtocol.swift; sourceTree = "<group>"; };
+		7D09623D30BFA41B00718D33 /* MostPopularMovie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MostPopularMovie.swift; sourceTree = "<group>"; };
 		7D7916F4308ABEBD001588CD /* YS Display-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Bold.ttf"; sourceTree = "<group>"; };
 		7D7916F5308ABEBD001588CD /* YS Display-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Medium.ttf"; sourceTree = "<group>"; };
 		7DAD3A8630A53D800006FC96 /* QuestionFactoryDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactoryDelegate.swift; sourceTree = "<group>"; };
@@ -81,6 +89,7 @@
 				7DC245EC30A13B0500278705 /* QuizQuestion.swift */,
 				7DB9420630A5F38E00C51BA7 /* AlertModel.swift */,
 				7DB67B5E30BD9E9900F53928 /* MostPopularMovies.swift */,
+				7D09623D30BFA41B00718D33 /* MostPopularMovie.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -95,6 +104,9 @@
 				7DDDC05530A7D67D005CE88E /* StatisticService.swift */,
 				7DD034AB30BA47FF008616FF /* NetworkClient.swift */,
 				7DB67B6030BD9F2000F53928 /* MoviesLoader.swift */,
+				7D09623730BF9FDD00718D33 /* NetworkError.swift */,
+				7D09623930BFA00600718D33 /* NetworkClientProtocol.swift */,
+				7D09623B30BFA04100718D33 /* MoviesLoaderProtocol.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -245,6 +257,8 @@
 			files = (
 				7DC245E630A1383900278705 /* QuestionFactory.swift in Sources */,
 				7DB9420930A5F4AD00C51BA7 /* AlertPresenter.swift in Sources */,
+				7D09623A30BFA00600718D33 /* NetworkClientProtocol.swift in Sources */,
+				7D09623C30BFA04100718D33 /* MoviesLoaderProtocol.swift in Sources */,
 				7DB9420730A5F38E00C51BA7 /* AlertModel.swift in Sources */,
 				7DB67B5F30BD9E9900F53928 /* MostPopularMovies.swift in Sources */,
 				AD5EE5DE284D7887003966EF /* UIColor+Extensions.swift in Sources */,
@@ -252,9 +266,11 @@
 				7DAD3A8730A53D800006FC96 /* QuestionFactoryDelegate.swift in Sources */,
 				AD7AFA552836189F00399704 /* Array+Extensions.swift in Sources */,
 				7DC245E930A13ADA00278705 /* QuizStepViewModel.swift in Sources */,
+				7D09623830BF9FDD00718D33 /* NetworkError.swift in Sources */,
 				7DD034AC30BA47FF008616FF /* NetworkClient.swift in Sources */,
 				7DC245ED30A13B0500278705 /* QuizQuestion.swift in Sources */,
 				7DDDC05430A7D1DE005CE88E /* StatisticServiceProtocol.swift in Sources */,
+				7D09623E30BFA41B00718D33 /* MostPopularMovie.swift in Sources */,
 				7DDDC05630A7D67D005CE88E /* StatisticService.swift in Sources */,
 				AD1ABAB62831907B00B3E448 /* MovieQuizViewController.swift in Sources */,
 				AD77F5742857F8810062FB14 /* Date+Extensions.swift in Sources */,

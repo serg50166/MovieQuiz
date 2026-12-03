@@ -7,30 +7,15 @@
 
 import Foundation
 
+/// Модель ответа API со списком популярных фильмов.
 struct MostPopularMovies: Codable {
+    
+    /// Сообщение об ошибке, полученное от сервера.
     let errorMessage: String?
+    
+    /// Список популярных фильмов.
     let items: [MostPopularMovie]
 }
 
-struct MostPopularMovie: Codable {
-    let title: String
-    let rating: Float
-    let imageURL: URL
-    
-    var resizedImageURL: URL {
-        let urlString = imageURL.absoluteString
-        let imageUrlString = urlString.components(separatedBy: "._")[0] + "._V0_UX600_.jpg"
-        
-        guard let newURL = URL(string: imageUrlString) else {
-            return imageURL
-        }
-        
-        return newURL
-    }
-    
-    private enum CodingKeys: String, CodingKey {
-        case title = "fullTitle"
-        case rating = "imDbRating"
-        case imageURL = "image"
-    }
-}
+
+

@@ -7,12 +7,7 @@
 
 import Foundation
 
-struct NetworkClient {
-
-    private enum NetworkError: Error {
-        case codeError
-    }
-    
+struct NetworkClient: NetworkClientProtocol {
     func fetch(url: URL, handler: @escaping (Result<Data, Error>) -> Void) {
         let request = URLRequest(url: url)
         
@@ -22,16 +17,25 @@ struct NetworkClient {
                 return
             }
             
-            if let response = response as? HTTPURLResponse,
-                response.statusCode < 200 || response.statusCode >= 300 {
-                handler(.failure(NetworkError.codeError))
+            guard let response = response as? HTTPURLResponse else {
+                handler(.failure(NetworkError.invalidResponse))
                 return
             }
             
-            guard let data = data else { return }
+            guard (200..<300).contains(response.statusCode) else {
+                handler(.failure(NetworkError.httpStatusCode(response.statusCode)))
+                return
+            }
+            
+            guard let data = data else {
+                handler(.failure(NetworkError.noData))
+                return
+            }
+            
             handler(.success(data))
         }
         
         task.resume()
     }
 }
+
