@@ -30,7 +30,6 @@ struct MoviesLoader: MoviesLoaderProtocol {
                 do {
                     let mostPopularMovies = try JSONDecoder().decode(MostPopularMovies.self, from: data)
                     
-                    // Проверяем, не вернул ли API текст ошибки в теле ответа
                     if let errorMessage = mostPopularMovies.errorMessage, !errorMessage.isEmpty {
                         handler(.failure(NetworkError.apiError(errorMessage)))
                         return
