@@ -42,7 +42,7 @@ class MoviesLoaderTests: XCTestCase {
             // Then
             switch result {
             case .failure(let error):
-                XCTAssertNotNil(error)
+                XCTAssertEqual(error as? StubNetworkClient.TestError, .test)
                 expectation.fulfill()
             case .success(_):
                 XCTFail("Unexpected failure")

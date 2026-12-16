@@ -14,9 +14,7 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
     // MARK: - Private Properties
     
     private var presenter: MovieQuizPresenter!
-    private var currentQuestion: QuizQuestion?
     private var alertPresenter = AlertPresenter()
-    private var statisticService: StatisticServiceProtocol = StatisticService()
     
     // MARK: - Lifecycle
     
@@ -24,7 +22,7 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
         super.viewDidLoad()
         
         presenter = MovieQuizPresenter(viewController: self)
-        showLoadingIndicator()
+        presenter.LoadData()
         imageView.layer.cornerRadius = 20
     }
     
@@ -89,9 +87,7 @@ final class MovieQuizViewController: UIViewController, MovieQuizViewControllerPr
                                message: message,
                                buttonText: "Попробовать еще раз") { [weak self] in
             guard let self = self else { return }
-            
-            self.presenter.restartGame()
-            self.showLoadingIndicator()
+            self.presenter.LoadData()
         }
         
         alertPresenter.show(in: self, model: model)

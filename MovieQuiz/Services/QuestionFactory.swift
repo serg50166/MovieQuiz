@@ -1,8 +1,9 @@
-import Foundation
+import UIKit
 
 class QuestionFactory: QuestionFactoryProtocol {
     private let moviesLoader: MoviesLoaderProtocol
     weak var delegate: QuestionFactoryDelegate?
+    private var uiTestQuestionIndex = 0
     
     init(moviesLoader: MoviesLoaderProtocol, delegate: QuestionFactoryDelegate?) {
         self.moviesLoader = moviesLoader
@@ -14,6 +15,23 @@ class QuestionFactory: QuestionFactoryProtocol {
     }
     
     func requestNextQuestion() {
+        if ProcessInfo.processInfo.arguments.contains("UITestMode") {
+                let imageName = uiTestQuestionIndex % 2 == 0 ? "The Godfather" : "The Dark Knight"
+                let imageData = UIImage(named: imageName)?.pngData() ?? Data()
+                uiTestQuestionIndex += 1
+
+                let question = QuizQuestion(
+                    image: imageData,
+                    text: "Рейтинг этого фильма больше чем 6?",
+                    correctAnswer: true
+                )
+
+                DispatchQueue.main.async { [weak self] in
+                    self?.delegate?.didReceiveNextQuestion(question: question)
+                }
+                return
+            }
+        
         DispatchQueue.global().async { [weak self] in
             guard let self = self else { return }
             let index = (0..<self.movies.count).randomElement() ?? 0
@@ -48,6 +66,13 @@ class QuestionFactory: QuestionFactoryProtocol {
     }
     
     func loadData() {
+        if ProcessInfo.processInfo.arguments.contains("UITestMode") {
+            DispatchQueue.main.async { [weak self] in
+                self?.delegate?.didLoadDataFromServer()
+            }
+            return
+        }
+        
         moviesLoader.loadMovies { [weak self] result in
             DispatchQueue.main.async {
                 guard let self = self else { return }

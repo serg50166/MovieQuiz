@@ -18,12 +18,8 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
     
     init(viewController: MovieQuizViewControllerProtocol) {
         self.viewController = viewController
-        
         statisticService = StatisticService()
-        
         questionFactory = QuestionFactory(moviesLoader: MoviesLoader(), delegate: self)
-        questionFactory?.loadData()
-        viewController.showLoadingIndicator()
     }
     
     // MARK: - QuestionFactoryDelegate
@@ -32,6 +28,7 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
         viewController?.hideLoadingIndicator()
         questionFactory?.requestNextQuestion()
     }
+    
     
     func didFailToLoadData(with error: Error) {
         let message = error.localizedDescription
@@ -70,6 +67,11 @@ final class MovieQuizPresenter: QuestionFactoryDelegate {
         currentQuestionIndex = 0
         correctAnswers = 0
         questionFactory?.requestNextQuestion()
+    }
+    
+    func LoadData() {
+        viewController?.showLoadingIndicator()
+        questionFactory?.loadData()
     }
     
     func switchToNextQuestion() {
